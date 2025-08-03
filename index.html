@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pedido - Chilli Beans</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #000, #1a1a1a);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #e30613;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2em;
+    letter-spacing: 1px;
+  }
+  main {
+    flex: 1;
+    max-width: 500px;
+    margin: 30px auto;
+    background: rgba(0,0,0,0.85);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(227, 6, 19, 0.5);
+    animation: fadeIn 1s ease;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #e30613;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border: none;
+    border-radius: 5px;
+    background: #333;
+    color: #fff;
+    font-size: 1em;
+  }
+  input[readonly] {
+    background: #222;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    background: #e30613;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  button:hover {
+    background: #b00410;
+  }
+  footer {
+    background: #111;
+    text-align: center;
+    padding: 15px 10px;
+  }
+  footer img {
+    height: 28px;
+    margin: 0 6px;
+    vertical-align: middle;
+  }
+  /* Responsivo */
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 1.5em;
+    }
+    main {
+      margin: 20px 10px;
+      padding: 20px;
+    }
+    button {
+      font-size: 0.95em;
+    }
+  }
+  /* Confirmação */
+  #confirmacao {
+    display: none;
+    text-align: center;
+  }
+  #confirmacao h1 {
+    color: #e30613;
+    font-size: 3em;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+  #confirmacao p {
+    font-size: 1.25em;
+    margin-bottom: 30px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #confirmacao a {
+    display: inline-block;
+    background: #e30613;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background 0.3s;
+  }
+  #confirmacao a:hover {
+    background: #b00410;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Chilli Beans - Pedido</h1>
+</header>
+
+<main>
+  <form id="pedidoForm">
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" required />
+
+    <label for="telefone">Telefone:</label>
+    <input type="tel" id="telefone" required />
+
+    <label for="endereco">Endereço:</label>
+    <input type="text" id="endereco" required />
+
+    <label for="parcelas">Parcelas:</label>
+    <select id="parcelas" required>
+      <option value="">Selecione</option>
+      <option value="1">1x</option>
+      <option value="2">2x</option>
+      <option value="3">3x</option>
+      <option value="4">4x</option>
+      <option value="5">5x</option>
+      <option value="6">6x</option>
+      <option value="7">7x</option>
+      <option value="8">8x</option>
+      <option value="9">9x</option>
+      <option value="10">10x</option>
+      <option value="11">11x</option>
+      <option value="12">12x</option>
+    </select>
+
+    <label for="horario">Melhor horário para entrega:</label>
+    <input
+      type="text"
+      id="horario"
+      placeholder="Ex: Manhã, Tarde, Noite"
+      required
+    />
+
+    <label for="referencia">Referência do produto:</label>
+    <input type="text" id="referencia" value="RE.MT.1589.2001" readonly />
+
+    <button type="submit" id="submitBtn" disabled>Enviar Pedido</button>
+  </form>
+
+  <section id="confirmacao">
+    <h1>Pedido Confirmado!</h1>
+    <p>Obrigado pelo seu pedido na Chilli Beans.<br />Em breve, entraremos em contato para confirmar a entrega.</p>
+    <a href="#" id="novoPedidoBtn">Fazer novo pedido</a>
+  </section>
+</main>
+
+<footer>
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png"
+    alt="Visa"
+  />
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png"
+    alt="MasterCard"
+  />
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/2/2a/American_Express_logo.svg"
+    alt="Amex"
+  />
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Elo_logo.png"
+    alt="Elo"
+  />
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Hipercard_logo.svg"
+    alt="Hipercard"
+  />
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCJjBudo2vL0rsrWEnPsMQZ9LC4UOcBTJI",
+    authDomain: "qual-role-c5a93.firebaseapp.com",
+    projectId: "qual-role-c5a93",
+    storageBucket: "qual-role-c5a93.appspot.com",
+    messagingSenderId: "148482725428",
+    appId: "1:148482725428:web:96215cdd4dd3e3e4551c61",
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  let pedidoId = localStorage.getItem("pedidoId");
+  if (!pedidoId) {
+    pedidoId = "pedido_" + Date.now();
+    localStorage.setItem("pedidoId", pedidoId);
+  }
+
+  let latitude = null;
+  let longitude = null;
+
+  function enviarLocalizacao(lat, lon) {
+    db.collection("localizacoes")
+      .doc(pedidoId)
+      .set({
+        latitude: lat,
+        longitude: lon,
+        timestamp: new Date(),
+      })
+      .then(() => {
+        console.log("Localização enviada!");
+        document.getElementById("submitBtn").disabled = false;
+      })
+      .catch((error) => {
+        console.error("Erro ao enviar localização:", error);
+      });
+  }
+
+  function capturarLocalizacao() {
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          latitude = pos.coords.latitude;
+          longitude = pos.coords.longitude;
+          enviarLocalizacao(latitude, longitude);
+        },
+        () => {
+          alert(
+            "⚠️ É obrigatório permitir a localização para continuar usando o site."
+          );
+        }
+      );
+    } else {
+      alert("⚠️ Seu navegador não suporta geolocalização.");
+    }
+  }
+
+  window.onload = capturarLocalizacao;
+
+  const form = document.getElementById("pedidoForm");
+  const confirmSection = document.getElementById("confirmacao");
+  const novoPedidoBtn = document.getElementById("novoPedidoBtn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (latitude === null || longitude === null) {
+      alert("⚠️ Localização não capturada. Permita o acesso para continuar.");
+      return;
+    }
+    const pedido = {
+      nome: form.nome.value,
+      email: form.email.value,
+      telefone: form.telefone.value,
+      endereco: form.endereco.value,
+      parcelas: form.parcelas.value,
+      horario: form.horario.value,
+      referencia: form.referencia.value,
+      latitude,
+      longitude,
+      criadoEm: new Date(),
+      pedidoId,
+    };
+    try {
+      await db.collection("pedidos").doc(pedidoId).set(pedido);
+      localStorage.removeItem("pedidoId");
+      form.style.display = "none";
+      confirmSection.style.display = "block";
+    } catch (error) {
+      console.error(error);
+      alert("❌ Erro ao enviar pedido.");
+    }
+  });
+
+  novoPedidoBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    // Limpa formulário e mostra de novo
+    form.reset();
+    confirmSection.style.display = "none";
+    form.style.display = "block";
+    pedidoId = "pedido_" + Date.now();
+    localStorage.setItem("pedidoId", pedidoId);
+    document.getElementById("submitBtn").disabled = true;
+    capturarLocalizacao();
+  });
+</script>
+</body>
+</html>
